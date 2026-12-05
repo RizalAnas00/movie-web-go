@@ -7,11 +7,18 @@ import (
 	"go.laravel.com/routing"
 	"go.laravel.com/web"
 
+	"app/handlers/users"
 	"app/handlers/welcome"
 )
 
 func Web(route *routing.Router, cfg *config.Config) {
 	route.Get("/", welcome.Show)
+
+	route.Get("/say-hi", func(req *web.Request) *web.Response {
+		return web.Text("Hi there!")
+	})
+
+	route.Get("/users/{id}", users.Show).Name("users.show")
 
 	route.Fallback(func(*web.Request) *web.Response {
 		return web.Abort(http.StatusNotFound)

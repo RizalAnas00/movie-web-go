@@ -1,4 +1,5 @@
 /app
+/app.exe
 /node_modules
 /.vite
 /public/build
